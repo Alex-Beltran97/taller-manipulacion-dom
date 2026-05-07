@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explicacion DOM</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+        background-color: #f0f0f0;
+      }
+      h1 {
+        color: #333;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+      }
+      th, td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+      th {
+        background-color: #333;
+        color: #fff;
+      }
+      tr:nth-child(even) {
+        background-color: #e9e9e9;
+      }
+      button {
+        background-color: #333;
+        color: #fff;
+        border: 1px solid #ccc;
+        padding: 10px 20px;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        cursor: pointer;
+        margin-bottom: 10px;
+      }
+      button:hover {
+        background-color: #555;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="tamano">Explicación del DOM</h1>
+    
+    <button id="crear-caso">Crear caso</button>
+
+    <table id="tabla-clientes">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Caso</th>
+          <th>Estado</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1</td>
+          <td>María López</td>
+          <td>Rediseño de sitio web</td>
+          <td>En progreso</td>
+          <td>2026-04-10</td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>Carlos García</td>
+          <td>Desarrollo de e-commerce</td>
+          <td>Completado</td>
+          <td>2026-03-15</td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>Ana Martínez</td>
+          <td>App móvil de inventario</td>
+          <td>En progreso</td>
+          <td>2026-05-01</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Jorge Rodríguez</td>
+          <td>Sistema de facturación</td>
+          <td>Pendiente</td>
+          <td>2026-05-05</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>Laura Sánchez</td>
+          <td>Landing page promocional</td>
+          <td>Completado</td>
+          <td>2026-02-20</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <script src="src/index.js"></script>
+  </body>
+</html>

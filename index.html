@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reto: Dominando el DOM - Gestor de Tareas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.5;
+        }
+        .task-item {
+            transition: all 0.3s ease;
+        }
+        .task-item:hover {
+            transform: translateX(5px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans">
+
+    <div class="max-w-2xl mx-auto py-12 px-4">
+        <!-- Encabezado -->
+        <header class="text-center mb-10">
+            <h1 class="text-4xl font-extrabold text-slate-800 mb-2">Master DOM Challenge 🚀</h1>
+            <p class="text-slate-600">Aplica tus conocimientos de manipulación del DOM, eventos y nodos.</p>
+        </header>
+
+        <!-- Panel de Instrucciones (Para los estudiantes) -->
+        <div class="bg-amber-50 border-l-4 border-amber-400 p-4 mb-8 rounded-r-lg shadow-sm">
+            <h2 class="font-bold text-amber-800 mb-2 underline">Instrucciones del Reto:</h2>
+            <ul class="text-sm text-amber-900 space-y-1 list-disc ml-5">
+                <li>Capturar el valor del input y añadir una nueva tarea al presionar "Agregar" o Enter.</li>
+                <li>Cada tarea debe tener un botón para <strong>marcar como completada</strong> (cambiar estilo).</li>
+                <li>Cada tarea debe tener un botón para <strong>eliminar</strong> el nodo del DOM.</li>
+                <li>Actualizar el <strong>contador de tareas</strong> pendientes en tiempo real.</li>
+                <li>(Opcional) Implementar el botón "Limpiar Completados".</li>
+            </ul>
+        </div>
+
+        <!-- Interfaz de Usuario -->
+        <main class="bg-white rounded-2xl shadow-xl p-8">
+            
+            <!-- Formulario de Entrada -->
+            <div class="flex gap-2 mb-8">
+                <input 
+                    type="text" 
+                    id="task-input" 
+                    placeholder="¿Qué necesitas hacer hoy?" 
+                    class="flex-1 px-4 py-3 border-2 border-slate-200 rounded-xl focus:outline-none focus:border-indigo-500 transition-colors"
+                >
+                <button 
+                    id="add-task-btn"
+                    class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-bold transition-all flex items-center gap-2"
+                >
+                    <i class="fas fa-plus"></i> Agregar
+                </button>
+            </div>
+
+            <!-- Filtros y Estado -->
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                <span class="text-sm font-medium text-slate-500">
+                    Tareas pendientes: <span id="task-count" class="text-indigo-600 font-bold">0</span>
+                </span>
+                <button id="clear-completed" class="text-sm text-red-500 hover:text-red-700 font-medium transition-colors">
+                    Limpiar completados
+                </button>
+            </div>
+
+            <!-- Lista de Tareas (Contenedor Principal) -->
+            <ul id="task-list" class="space-y-3">
+                <!-- Las tareas se insertarán aquí dinámicamente -->
+                <!-- Ejemplo de estructura de una tarea:
+                <li class="task-item flex items-center justify-between p-4 bg-slate-50 rounded-xl border border-slate-100">
+                    <div class="flex items-center gap-3">
+                        <button class="check-btn text-slate-400 hover:text-green-500"><i class="fas fa-check-circle"></i></button>
+                        <span class="task-text text-slate-700">Ejemplo de tarea</span>
+                    </div>
+                    <button class="delete-btn text-slate-400 hover:text-red-500"><i class="fas fa-trash"></i></button>
+                </li>
+                -->      
+            </ul>
+
+            <!-- Estado Vacío -->
+            <div id="empty-state" class="text-center py-10">
+                <i class="fas fa-clipboard-list text-5xl text-slate-200 mb-3"></i>
+                <p class="text-slate-400">No hay tareas pendientes. ¡Relájate!</p>
+            </div>
+
+        </main>
+
+        <footer class="mt-8 text-center text-slate-400 text-xs">
+            Desarrollado para la sesión de entrenamiento: "Dominando el DOM"
+        </footer>
+    </div>
+
+    <!-- SECCIÓN DE SCRIPT: Aquí es donde los alumnos deben trabajar -->
+    <script src="src/index.js"></script>
+</body>
+</html>
